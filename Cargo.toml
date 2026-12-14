@@ -1,0 +1,13 @@
+[package]
+name = "zlice"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+async-recursion = "1.2.0"
+crossterm = { version = "0.29.0", features = ["event-stream"] }
+futures = "0.3.34"
+futures-timer = "3.0.4"
+logos = "0.16.2"
+regex = "1.13.2"
+tokio = { version = "1.54.2", features = ["full"] }
