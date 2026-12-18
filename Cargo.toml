@@ -5,9 +5,12 @@ edition = "2024"
 
 [dependencies]
 async-recursion = "1.2.0"
+bpaf = { version = "0.9.29", features = ["autocomplete", "color"] }
 crossterm = { version = "0.29.0", features = ["event-stream"] }
 futures = "0.3.34"
 futures-timer = "3.0.4"
+iced-x86 = { version = "1.21.0", default-features = false, features = ["std", "decoder", "intel"] }
 logos = "0.16.2"
+nix = { version = "0.32.0", features = ["ptrace"] }
 regex = "1.13.2"
 tokio = { version = "1.54.2", features = ["full"] }

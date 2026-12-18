@@ -1,6 +1,6 @@
 use std::iter::Peekable;
 
-use crate::executor::Command;
+use crate::engine::Command;
 use logos::{Logos, Span};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -22,6 +22,7 @@ pub type CST<'s> = Vec<Element<'s>>;
 pub enum Element<'s> {
     Word(&'s str),   // `exit` `my_func` etc.
     Symbol(&'s str), // `*` `!` etc.
+    Number(&'s str, i64),
     Whitespace(usize),
     Claused([char; 2], CST<'s>),
     Error { error: Error<'s>, excess: &'s str },
@@ -101,6 +102,11 @@ impl<'s> Parser<'s> {
                     self.peeked.take();
                     let slice = self.lexer.slice();
                     cst.push(Element::Symbol(slice));
+                }
+                Token::Number => {
+                    let raw = self.lexer.slice();
+                    let n = raw.parse().unwrap();
+                    cst.push(Element::Number(raw, n))
                 }
                 Token::Word => {
                     self.peeked.take();
@@ -193,6 +199,9 @@ pub enum Token {
 
     #[token("\n")]
     Newline,
+
+    #[regex(r"-?(0x[0-9A-Fa-f]+|0b[01]+|\d+)")]
+    Number,
 
     #[regex(" +")]
     Whitespace,
